@@ -6,6 +6,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
+	"slices"
 	"sync"
 	"time"
 
@@ -60,6 +62,9 @@ func (p *PeerStore) Get(ctx context.Context, ip string) (api.Peer, error) {
 		if err != nil {
 			return api.Peer{}, err
 		}
+		peers = slices.DeleteFunc(peers, func(peer api.Peer) bool {
+			return !hasAddress(peer, ip)
+		})
 		if len(peers) == 0 {
 			return api.Peer{}, ErrNotFound
 		}
@@ -78,6 +83,27 @@ func (p *PeerStore) Get(ctx context.Context, ip string) (api.Peer, error) {
 		return api.Peer{}, err
 	}
 	return peer, nil
+}
+
+// hasAddress reports whether ip is an overlay address of the peer. Management
+// matches the ip filter as a substring, so a list for 100.64.0.15 also returns
+// the peer at 100.64.0.158.
+func hasAddress(peer api.Peer, ip string) bool {
+	addr, err := netip.ParseAddr(ip)
+	if err != nil {
+		return false
+	}
+	candidates := []string{peer.Ip}
+	if peer.Ipv6 != nil {
+		candidates = append(candidates, *peer.Ipv6)
+	}
+	for _, candidate := range candidates {
+		peerAddr, err := netip.ParseAddr(candidate)
+		if err == nil && peerAddr.Unmap() == addr.Unmap() {
+			return true
+		}
+	}
+	return false
 }
 
 func (p *PeerStore) evictCache() {

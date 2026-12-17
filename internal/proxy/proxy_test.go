@@ -57,6 +57,7 @@ func (p *mockPeerLister) List(ctx context.Context, opts ...netbird.PeersListOpti
 		if !ok {
 			return nil, nil
 		}
+		peer.Ip = ip
 		return []api.Peer{peer}, nil
 	}
 	return nil, nil
