@@ -3,7 +3,7 @@ module github.com/netbirdio/netbird-kubeapi-proxy/test/e2e
 go 1.27.0
 
 require (
-	github.com/go-openapi/testify/v2 v2.9.0
+	github.com/go-openapi/testify/v2 v2.9.1
 	github.com/netbirdio/netbird v0.85.1
 	k8s.io/api v0.38.0
 	k8s.io/apimachinery v0.38.0
