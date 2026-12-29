@@ -3,7 +3,7 @@ module github.com/netbirdio/netbird-kubeapi-proxy
 go 1.27.0
 
 require (
-	github.com/go-openapi/testify/v2 v2.9.0
+	github.com/go-openapi/testify/v2 v2.9.1
 	github.com/netbirdio/netbird v0.86.0
 	golang.org/x/sync v0.25.0
 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10
